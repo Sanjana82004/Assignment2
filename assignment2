@@ -1,0 +1,92 @@
+interface BankOperations{
+	void deposit(double amount)  throws InvalidAmountException;
+	void withdraw(double amount) throws InvalidAmountException, InsufficientBalanceException;
+	double checkBalance();
+  }
+  interface CustomerOperations{
+	  void displayCustomerDetails();
+	  void updateMobileNumber(String mobile);
+  }
+  class InsufficientBalanceException extends Exception{
+	public InsufficientBalanceException(String message) {
+		super(message);
+	}
+  }
+  class InvalidAmountException extends Exception{
+	 public InvalidAmountException(String message) {
+		 super(message);
+	 }
+  }
+  
+  class BankAcc implements BankOperations, CustomerOperations{
+	  private int accountNumber;
+	  private String customerName;
+	  private String mobileNumber;
+	  private double balance;
+	  public BankAcc(int accountNumber, String customerName, String mobileNumber, double balance) {
+		 this.accountNumber = accountNumber;
+		 this.customerName = customerName;
+		 this.balance = balance;
+	  }
+	public void deposit(double amount)  throws InvalidAmountException{
+		if(amount <= 0) {
+		throw new InvalidAmountException("Deposit amount must be positive.");	
+		}
+		balance += amount;
+		System.out.println("amount deposited:" + amount);
+	}
+	
+	public void withdraw(double amount)
+	throws InvalidAmountException, InsufficientBalanceException{
+		if(amount <= 0) {
+		throw new InvalidAmountException("withdrawal amount must be positive.")	;
+		
+		}
+		if(amount > balance) {
+		throw new InsufficientBalanceException("insufficient balance.")	;
+		}
+		balance -= amount;
+		System.out.println("amount withdrawan :" + amount);
+	}
+	public double checkBalance() {
+		return balance;
+	}
+	public void displayCustomerDetails() {
+		System.out.println("\n--- Customer Details ---");
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Customer Name : " + customerName);
+        System.out.println("Mobile Number : " + mobileNumber);
+        System.out.println("Balance       : ₹" + balance);	
+	}
+	 public void updateMobileNumber(String mobile) {
+	        this.mobileNumber = mobile;
+	        System.out.println("Mobile number updated successfully.");
+	    }
+	
+  }
+public class BankAccount {
+ public static void main(String args[]) {
+
+     BankAcc account = new BankAcc(
+             10101, "Sanjana Tiwari", "9876543210", 5000
+     );
+
+     try {
+         account.displayCustomerDetails();
+
+         account.deposit(2000);
+         account.withdraw(3000);
+
+         System.out.println("Current Balance: ₹" + account.checkBalance());
+
+         account.updateMobileNumber("9123456780");
+         account.displayCustomerDetails();
+
+     } catch (InvalidAmountException | InsufficientBalanceException e) {
+         System.out.println("Error: " + e.getMessage());
+     }
+ }
+
+ 
+
+}
